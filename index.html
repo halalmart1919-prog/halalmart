@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HalalMart: belanja produk halal dengan tenang</title>
+<meta name="description" content="Marketplace produk halal Indonesia, dengan fokus pada UMKM Magelang dan sekitarnya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--hijau:#0f3d2e;--daun:#1d6547;--emas:#c9a243;--emas-teks:#765a0f;--krem:#f8f1df;--gading:#fffcf3;--tinta:#1b2a23;--redup:#4c5b52;--garis:#ddd0ab;--merah:#9b2c1f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--krem);color:var(--tinta);font:400 1rem/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Amiri,Georgia,serif;line-height:1.25;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7vw,4rem);line-height:1.18}
+h2{font-size:clamp(1.85rem,4.5vw,2.7rem);color:var(--hijau)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}a{color:var(--daun)}
+img{max-width:100%;display:block}
+.wadah{width:min(1120px,100% - 32px);margin-inline:auto}
+section{padding:64px 0}
+.pengantar{max-width:60ch;color:var(--redup)}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+.lewati{position:absolute;left:-999px}.lewati:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:30}
+.tbl{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:6px;border:1.5px solid var(--hijau);background:var(--hijau);color:var(--gading);font:700 1rem "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
+.tbl.garis{background:transparent;color:var(--hijau)}
+.gelap .tbl{background:var(--emas);border-color:var(--emas);color:#102a20}
+.gelap .tbl.garis{background:transparent;color:var(--gading)}
+.baris{display:flex;flex-wrap:wrap;gap:12px}
+.hanya-sudah{display:none!important}
+
+header{position:sticky;top:0;z-index:20;background:var(--gading);border-bottom:1px solid var(--garis)}
+.nav{display:flex;align-items:center;gap:12px;min-height:68px}
+.logo{display:flex;align-items:center;gap:8px;font:700 1.5rem Amiri,serif;color:var(--hijau);text-decoration:none;margin-right:auto}
+.logo svg{width:28px;height:28px}
+#menu{display:none;position:absolute;inset:68px 0 auto;background:var(--gading);border-bottom:1px solid var(--garis);padding:8px 16px;margin:0;list-style:none}
+#menu.buka{display:block}
+#menu a{display:block;padding:10px 4px;color:var(--tinta);text-decoration:none}
+.burger{background:none;border:1px solid var(--garis);border-radius:6px;min-height:44px;padding:0 12px;font:inherit;cursor:pointer;color:var(--hijau)}
+.nav>.tbl{min-height:44px;padding:6px 14px;font-size:.9rem;display:none}
+@media(min-width:520px){.nav>.tbl{display:inline-flex}}
+@media(min-width:1100px){#menu{display:flex;position:static;gap:18px;padding:0;border:0;margin-right:12px;font-size:.93rem}.burger{display:none}}
+
+.gelap{background-color:var(--hijau);color:var(--gading)}
+.gelap h1,.gelap h2,.gelap h3{color:var(--gading)}
+.gelap a{color:#f0d58c}
+.gelap .tbl{color:#102a20}.gelap .tbl.garis{color:var(--gading)}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23D9B75C' stroke-width='1'%3E%3Cpolygon points='68.0,40.0 59.8,48.2 59.8,59.8 48.2,59.8 40.0,68.0 31.8,59.8 20.2,59.8 20.2,48.2 12.0,40.0 20.2,31.8 20.2,20.2 31.8,20.2 40.0,12.0 48.2,20.2 59.8,20.2 59.8,31.8'/%3E%3Cpath d='M0 40H12M68 40H80M40 0V12M40 68V80'/%3E%3C/g%3E%3C/svg%3E") 0 0/80px;opacity:.16;-webkit-mask-image:linear-gradient(105deg,transparent 45%,#000);mask-image:linear-gradient(105deg,transparent 45%,#000)}
+.hero .wadah{display:grid;gap:44px;align-items:center}
+.hero p.sub{font-size:1.1rem;max-width:52ch;color:#dfe8dc}
+.segera{color:#f0d58c;font:700 1.35rem Amiri,serif;margin-bottom:.4em}
+@media(min-width:900px){.hero{padding:88px 0}.hero .wadah{grid-template-columns:1.15fr .85fr}}
+.cari{display:flex;gap:8px;margin-top:24px;max-width:520px}
+.cari input{flex:1;min-width:0}
+/* lembar pemeriksaan: elemen khas halaman */
+.lembar{background:var(--gading);color:var(--tinta);border-radius:200px 200px 10px 10px;padding:64px 24px 24px;border:1px solid var(--emas);box-shadow:0 0 0 6px var(--hijau),0 0 0 7px var(--emas);max-width:390px;width:calc(100% - 14px);justify-self:center}
+.lembar h2{font-size:1.45rem;text-align:center;color:var(--hijau)!important}
+.lembar ul{list-style:none;margin:16px 0;padding:0}
+.lembar li{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--garis)}
+.lembar li small{grid-column:1;color:var(--redup)}
+.lembar li b{grid-column:2;grid-row:1/span 2;align-self:center;color:var(--daun);font-size:1.3rem}
+.lembar p{font-size:.85rem;color:var(--redup);margin:0;text-align:center}
+
+.alur{list-style:none;padding:0;margin:32px 0;display:grid;gap:28px;counter-reset:l}
+.alur li{counter-increment:l;position:relative;padding-left:68px}
+.alur li::before{content:counter(l);position:absolute;left:0;top:0;width:50px;height:50px;display:grid;place-items:center;font:700 1.4rem Amiri,serif;color:var(--hijau);background:var(--emas);clip-path:polygon(50% 0,65% 15%,85% 15%,85% 35%,100% 50%,85% 65%,85% 85%,65% 85%,50% 100%,35% 85%,15% 85%,15% 65%,0 50%,15% 35%,15% 15%,35% 15%)}
+.alur p{color:var(--redup)}
+@media(min-width:820px){.alur{grid-template-columns:repeat(3,1fr)}.alur li{padding:68px 0 0}}
+.aturan{background:var(--gading);border:1px solid var(--garis);border-radius:10px;padding:24px}
+.aturan ul{padding-left:20px}
+mark{background:#f6e3a6;color:#3d2e05;padding:0 4px;border-radius:3px}
+
+#kategori ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){#kategori ul{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){#kategori ul{grid-template-columns:repeat(7,1fr)}}
+.kat{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;background:var(--gading);border:1px solid var(--garis);border-radius:80px 80px 8px 8px;color:var(--hijau);font:500 .92rem/1.35 "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.kat svg{width:34px;height:34px;margin-top:8px}
+.kat[aria-pressed=true]{background:var(--hijau);color:var(--gading)}
+
+#grid{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:520px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){#grid{grid-template-columns:repeat(4,1fr)}}
+.kartu{background:var(--gading);border:1px solid var(--garis);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.kartu[hidden]{display:none}
+.kartu img{width:100%;aspect-ratio:4/3;height:auto}
+.kartu .isi{padding:14px;display:flex;flex-direction:column;flex:1}
+.kartu h3{font-size:1.15rem}
+.harga{font-weight:700;margin:0}.ket{color:var(--redup);font-size:.87rem;margin-bottom:.7em}
+.label{font-size:.82rem;font-weight:700;border-radius:4px;padding:3px 8px;align-self:flex-start;margin-bottom:6px}
+.ok{background:var(--hijau);color:#f6dc8f}.belum{border:1px solid var(--redup);color:var(--redup)}
+.kartu details{font-size:.87rem;margin-bottom:8px}.kartu summary{cursor:pointer;color:var(--daun);padding:6px 0}.kartu details p{margin:0;font-weight:700;overflow-wrap:anywhere}
+.lapor{margin-top:auto;align-self:flex-start;background:none;border:0;padding:10px 0 2px;color:var(--merah);text-decoration:underline;font:500 .87rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+
+.magelang{background:#eadfbd;padding-bottom:0}
+.magelang .wadah{display:grid;gap:24px}
+@media(min-width:820px){.magelang .wadah{grid-template-columns:1fr 1fr;gap:56px}}
+.magelang ul{list-style:none;margin:0;padding:0}
+.magelang li{padding:14px 0;border-bottom:1px solid #bfa968}
+.magelang li b{display:block;font:700 1.2rem Amiri,serif}
+.gunung{display:block;width:100%;height:90px;margin-top:40px}
+
+.dua{display:grid;gap:32px;align-items:start}
+@media(min-width:860px){.dua{grid-template-columns:1fr 1fr;gap:56px}}
+form{background:var(--gading);color:var(--tinta);border-radius:10px;padding:22px;border:1px solid var(--garis)}
+.gelap form h3{color:var(--hijau)}.gelap form a{color:var(--daun)}
+.f{margin-bottom:12px}.f>label{display:block;font-weight:500;margin-bottom:4px}
+input,select,textarea{font:inherit;color:var(--tinta);background:#fff;border:1px solid #847a5c;border-radius:6px;min-height:46px;padding:8px 12px;width:100%}
+input[type=checkbox]{width:20px;height:20px;min-height:0;vertical-align:-4px;margin-right:6px;accent-color:var(--hijau)}
+[aria-invalid=true]{border-color:var(--merah);outline:1px solid var(--merah)}
+.err{color:var(--merah);font-size:.86rem;margin:2px 0 0}.err:empty{display:none}
+.catatan{font-size:.85rem;color:var(--redup);margin:10px 0 0}
+.hasil{margin:8px 0 0;font-weight:700;color:var(--daun)}.hasil:empty{display:none}
+form .tbl{width:100%}
+.gelap form .tbl{background:var(--hijau);border-color:var(--hijau);color:var(--gading)}
+
+.faq-grup{display:grid;gap:4px;padding:20px 0;border-top:1px solid var(--garis)}
+@media(min-width:760px){.faq-grup{grid-template-columns:220px 1fr}.faq-grup h3{grid-row:span 3}.faq-grup details{grid-column:2}}
+.faq-grup summary{cursor:pointer;padding:10px 0;font-weight:700}
+.faq-grup p{color:var(--redup);max-width:65ch}
+
+footer{background:#0a2b20;color:#dfe8dc;padding:48px 0 32px}
+footer .wadah{display:grid;gap:24px}
+@media(min-width:760px){footer .wadah{grid-template-columns:2fr 1fr 1fr 1fr}}
+footer h3{color:#f0d58c}footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:6px}
+dialog{width:min(440px,100% - 24px);border:1px solid var(--emas);border-radius:12px;padding:0;background:var(--gading)}
+dialog::backdrop{background:rgba(6,30,22,.65)}
+dialog form{border:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="lewati" href="#utama">Lewati ke isi</a>
+<header><nav class="wadah nav" aria-label="Utama">
+<a class="logo" href="#utama"><svg viewBox="0 0 80 80" aria-hidden="true"><polygon fill="#0f3d2e" points="78.0,40.0 66.9,51.1 66.9,66.9 51.1,66.9 40.0,78.0 28.9,66.9 13.1,66.9 13.1,51.1 2.0,40.0 13.1,28.9 13.1,13.1 28.9,13.1 40.0,2.0 51.1,13.1 66.9,13.1 66.9,28.9"/><circle cx="40" cy="40" r="13" fill="#c9a243"/></svg>HalalMart</a>
+<ul id="menu">
+<li><a href="#jaminan">Jaminan Halal</a></li><li><a href="#kategori">Kategori</a></li><li><a href="#produk">Produk</a></li>
+<li><a href="#umkm">UMKM Magelang</a></li><li><a href="#jual">Jual</a></li><li><a href="#faq">FAQ</a></li></ul>
+<a class="tbl hanya-belum" href="#gabung">Gabung Daftar Tunggu</a>
+<a class="tbl hanya-sudah" href="#produk">Mulai Belanja</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</nav></header>
+
+<main id="utama">
+<section class="hero gelap"><div class="wadah">
+<div>
+<p class="segera hanya-belum">Segera Hadir</p>
+<h1>Belanja halal dengan hati yang tenang</h1>
+<p class="sub hanya-belum">HalalMart sedang menyiapkan tempat belanja produk halal se-Indonesia, mulai dari UMKM Magelang. Sertifikat halal akan kami cocokkan dengan data resmi BPJPH.</p>
+<p class="sub hanya-sudah">Temukan produk halal dari seluruh Indonesia, termasuk UMKM Magelang. Sertifikat halal kami cocokkan dengan data resmi BPJPH.</p>
+<div class="baris">
+<a class="tbl hanya-belum" href="#gabung">Gabung Daftar Tunggu</a>
+<a class="tbl hanya-sudah" href="#produk">Mulai Belanja</a>
+<a class="tbl garis" href="#jual">Daftar Jadi Penjual</a>
+<a class="tbl garis hanya-sudah" href="#gabung">Unduh Aplikasi</a>
+</div>
+<form class="cari hanya-sudah" role="search" style="background:none;border:0;padding:0">
+<label class="lewati" for="q">Cari produk</label><input id="q" type="search" placeholder="Cari keripik, kerudung, sabun">
+<button class="tbl" type="submit">Cari</button></form>
+</div>
+<aside class="lembar" aria-label="Contoh pemeriksaan sertifikat">
+<h2>Yang kami cocokkan</h2>
+<ul>
+<li>Nomor sertifikat<small>[NOMOR SERTIFIKAT]</small><b aria-label="dicocokkan">✓</b></li>
+<li>Nama pelaku usaha<small>[NAMA PELAKU USAHA]</small><b aria-label="dicocokkan">✓</b></li>
+<li>Nama produk<small>[CONTOH PRODUK]</small><b aria-label="dicocokkan">✓</b></li>
+</ul>
+<p>Ilustrasi, bukan sertifikat asli.</p>
+</aside>
+</div></section>
+
+<section id="jaminan"><div class="wadah">
+<h2>Jaminan halal yang bisa Anda periksa</h2>
+<p class="pengantar">Setiap produk harus melewati tiga langkah ini.</p>
+<ol class="alur">
+<li><h3>Penjual mengunggah sertifikat</h3><p>Setiap produk harus dilampiri sertifikat halal BPJPH.</p></li>
+<li><h3>Tim kami mencocokkan data</h3><p>Nomor sertifikat, nama pelaku usaha, dan nama produk dibandingkan dengan data resmi BPJPH. Produk tayang hanya jika cocok.</p></li>
+<li><h3>Diperiksa ulang secara berkala</h3><p>Produk yang sertifikatnya bermasalah kami turunkan.</p></li>
+</ol>
+<div class="aturan dua">
+<div><h3>Semua produk wajib bersertifikat</h3>
+<p>Peraturan masih memberi masa penahapan bagi sebagian barang, tetapi HalalMart tetap meminta sertifikat halal untuk setiap produk. Tanpa sertifikat yang cocok, produk tidak tayang.</p></div>
+<div><h3>Ragu pada suatu produk?</h3><p>Gunakan tombol Laporkan Produk, atau cek sendiri nomor sertifikatnya.</p>
+<a class="tbl garis" href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek di situs BPJPH</a></div>
+</div></div></section>
+
+<section id="kategori"><div class="wadah">
+<h2>Kebutuhan halal sehari-hari</h2>
+<p class="pengantar">Pilih kategori untuk menyaring contoh produk. Tekan sekali lagi untuk melihat semua.</p>
+<ul><li><button type="button" class="kat" data-kat="Makanan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/></svg><span>Makanan</span></button></li><li><button type="button" class="kat" data-kat="Minuman" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 7h12l-1.500 14h-9Z"/><path d="M12 7l2-5h3M7 12h10"/></svg><span>Minuman</span></button></li><li><button type="button" class="kat" data-kat="Kosmetik" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 21v-9h8v9ZM10 12V7l4-4v9"/></svg><span>Kosmetik</span></button></li><li><button type="button" class="kat" data-kat="Obat dan herbal" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19C5 9 11 4 20 4c0 10-6 15-15 15Z"/><path d="M5 19l9-9"/></svg><span>Obat dan herbal</span></button></li><li><button type="button" class="kat" data-kat="Fesyen muslim" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3c-5 0-6 5-6 8l-3 8 5 2h8l5-2-3-8c0-3-1-8-6-8Z"/><circle cx="12" cy="10" r="3"/></svg><span>Fesyen muslim</span></button></li><li><button type="button" class="kat" data-kat="Perlengkapan ibadah" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 21V11c0-4 3-6 6-8 3 2 6 4 6 8v10ZM10 21v-6a2 2 0 0 1 4 0v6"/></svg><span>Perlengkapan ibadah</span></button></li><li><button type="button" class="kat" data-kat="Kebutuhan rumah tangga" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg><span>Kebutuhan rumah tangga</span></button></li></ul></div></section>
+
+<section id="produk"><div class="wadah">
+<h2>Produk pilihan</h2>
+<p class="pengantar">Semua kartu di bawah adalah contoh tampilan, bukan produk yang dijual.<span class="hanya-belum"> Segera Hadir.</span></p>
+<p id="kosong" role="status"></p>
+<ul id="grid"><li class="kartu" data-kat="Makanan" data-cari="keripik singkong makanan">
+<img alt="Tempat foto contoh produk: keripik singkong" data-ikon="Makanan" width="400" height="300">
+<div class="isi"><h3>[CONTOH PRODUK] Keripik singkong</h3><p class="harga">Rp[HARGA]</p>
+<p class="ket">[NAMA TOKO]<br>[KOTA / KABUPATEN]</p><p class="label ok"><span aria-hidden="true">✓</span> Sertifikat Diperiksa</p><details><summary>Lihat nomor sertifikat</summary><p>[NOMOR SERTIFIKAT]</p><a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek sendiri di situs BPJPH</a></details>
+<button type="button" class="lapor" data-produk="Keripik singkong">Laporkan Produk</button></div></li><li class="kartu" data-kat="Minuman" data-cari="sari buah minuman">
+<img alt="Tempat foto contoh produk: sari buah" data-ikon="Minuman" width="400" height="300">
+<div class="isi"><h3>[CONTOH PRODUK] Sari buah</h3><p class="harga">Rp[HARGA]</p>
+<p class="ket">[NAMA TOKO]<br>[KOTA / KABUPATEN]</p><p class="label ok"><span aria-hidden="true">✓</span> Sertifikat Diperiksa</p><details><summary>Lihat nomor sertifikat</summary><p>[NOMOR SERTIFIKAT]</p><a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek sendiri di situs BPJPH</a></details>
+<button type="button" class="lapor" data-produk="Sari buah">Laporkan Produk</button></div></li><li class="kartu" data-kat="Kosmetik" data-cari="pelembap wajah kosmetik">
+<img alt="Tempat foto contoh produk: pelembap wajah" data-ikon="Kosmetik" width="400" height="300">
+<div class="isi"><h3>[CONTOH PRODUK] Pelembap wajah</h3><p class="harga">Rp[HARGA]</p>
+<p class="ket">[NAMA TOKO]<br>[KOTA / KABUPATEN]</p><p class="label ok"><span aria-hidden="true">✓</span> Sertifikat Diperiksa</p><details><summary>Lihat nomor sertifikat</summary><p>[NOMOR SERTIFIKAT]</p><a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek sendiri di situs BPJPH</a></details>
+<button type="button" class="lapor" data-produk="Pelembap wajah">Laporkan Produk</button></div></li><li class="kartu" data-kat="Obat dan herbal" data-cari="jamu herbal obat dan herbal">
+<img alt="Tempat foto contoh produk: jamu herbal" data-ikon="Obat dan herbal" width="400" height="300">
+<div class="isi"><h3>[CONTOH PRODUK] Jamu herbal</h3><p class="harga">Rp[HARGA]</p>
+<p class="ket">[NAMA TOKO]<br>[KOTA / KABUPATEN]</p><p class="label ok"><span aria-hidden="true">✓</span> Sertifikat Diperiksa</p><details><summary>Lihat nomor sertifikat</summary><p>[NOMOR SERTIFIKAT]</p><a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek sendiri di situs BPJPH</a></details>
+<button type="button" class="lapor" data-produk="Jamu herbal">Laporkan Produk</button></div></li><li class="kartu" data-kat="Fesyen muslim" data-cari="kerudung fesyen muslim">
+<img alt="Tempat foto contoh produk: kerudung" data-ikon="Fesyen muslim" width="400" height="300">
+<div class="isi"><h3>[CONTOH PRODUK] Kerudung</h3><p class="harga">Rp[HARGA]</p>
+<p class="ket">[NAMA TOKO]<br>[KOTA / KABUPATEN]</p><p class="label ok"><span aria-hidden="true">✓</span> Sertifikat Diperiksa</p><details><summary>Lihat nomor sertifikat</summary><p>[NOMOR SERTIFIKAT]</p><a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek sendiri di situs BPJPH</a></details>
+<button type="button" class="lapor" data-produk="Kerudung">Laporkan Produk</button></div></li><li class="kartu" data-kat="Perlengkapan ibadah" data-cari="sajadah perlengkapan ibadah">
+<img alt="Tempat foto contoh produk: sajadah" data-ikon="Perlengkapan ibadah" width="400" height="300">
+<div class="isi"><h3>[CONTOH PRODUK] Sajadah</h3><p class="harga">Rp[HARGA]</p>
+<p class="ket">[NAMA TOKO]<br>[KOTA / KABUPATEN]</p><p class="label ok"><span aria-hidden="true">✓</span> Sertifikat Diperiksa</p><details><summary>Lihat nomor sertifikat</summary><p>[NOMOR SERTIFIKAT]</p><a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek sendiri di situs BPJPH</a></details>
+<button type="button" class="lapor" data-produk="Sajadah">Laporkan Produk</button></div></li><li class="kartu" data-kat="Kebutuhan rumah tangga" data-cari="sabun cuci piring kebutuhan rumah tangga">
+<img alt="Tempat foto contoh produk: sabun cuci piring" data-ikon="Kebutuhan rumah tangga" width="400" height="300">
+<div class="isi"><h3>[CONTOH PRODUK] Sabun cuci piring</h3><p class="harga">Rp[HARGA]</p>
+<p class="ket">[NAMA TOKO]<br>[KOTA / KABUPATEN]</p><p class="label ok"><span aria-hidden="true">✓</span> Sertifikat Diperiksa</p><details><summary>Lihat nomor sertifikat</summary><p>[NOMOR SERTIFIKAT]</p><a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek sendiri di situs BPJPH</a></details>
+<button type="button" class="lapor" data-produk="Sabun cuci piring">Laporkan Produk</button></div></li><li class="kartu" data-kat="Makanan" data-cari="sambal kemasan makanan">
+<img alt="Tempat foto contoh produk: sambal kemasan" data-ikon="Makanan" width="400" height="300">
+<div class="isi"><h3>[CONTOH PRODUK] Sambal kemasan</h3><p class="harga">Rp[HARGA]</p>
+<p class="ket">[NAMA TOKO]<br>[KOTA / KABUPATEN]</p><p class="label ok"><span aria-hidden="true">✓</span> Sertifikat Diperiksa</p><details><summary>Lihat nomor sertifikat</summary><p>[NOMOR SERTIFIKAT]</p><a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">Cek sendiri di situs BPJPH</a></details>
+<button type="button" class="lapor" data-produk="Sambal kemasan">Laporkan Produk</button></div></li></ul></div></section>
+
+<section id="umkm" class="magelang"><div class="wadah">
+<div><h2>UMKM Magelang dan sekitarnya</h2>
+<p class="hanya-belum">Kami ingin memulai dari tetangga sendiri: pelaku usaha di Magelang dan daerah sekitarnya. Usaha Anda bisa menjadi yang pertama tampil.</p>
+<p class="hanya-sudah">Dukung pelaku usaha di Magelang dan daerah sekitarnya.</p>
+<a class="tbl" href="#jual">Daftarkan usaha Anda</a></div>
+<ul>
+<li><b>[NAMA UMKM CONTOH 1]</b>[JENIS PRODUK], Kota Magelang</li>
+<li><b>[NAMA UMKM CONTOH 2]</b>[JENIS PRODUK], Kabupaten Magelang</li>
+<li><b>[NAMA UMKM CONTOH 3]</b>[JENIS PRODUK], [DAERAH SEKITAR]</li>
+</ul></div>
+<svg class="gunung" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#1d6547" d="M0 90V60L170 22l90 34L420 8l120 62 110-30 90 20L900 14l60 4 130 58 110-32v46Z"/></svg>
+</section>
+
+<section id="jual" class="gelap"><div class="wadah dua">
+<div><h2>Berjualan di HalalMart</h2>
+<h3>Manfaatnya</h3>
+<p>Produk Anda ditujukan kepada pembeli yang memang mencari barang halal. Label Sertifikat Diperiksa membantu mereka percaya.</p>
+<h3>Syarat sertifikat</h3>
+<p>Setiap produk harus disertai sertifikat halal BPJPH yang cocok dengan nama usaha dan nama produk. Belum punya? Ajukan lewat <a href="https://ptsp.halal.go.id" target="_blank" rel="noopener">ptsp.halal.go.id</a>. BPJPH juga mengadakan program sertifikasi gratis (SEHATI) bagi usaha mikro dan kecil yang memenuhi syarat; cek kuota dan ketentuannya.</p>
+<h3>Cara mendaftar</h3>
+<p>Isi formulir, unggah sertifikat, lalu tunggu hasil pencocokan dari tim kami.</p></div>
+<form novalidate data-form="Pendaftaran penjual">
+<h3>Daftar Jadi Penjual</h3>
+<div class="f"><label for="nama_penjual">Nama Anda</label><input id="nama_penjual" name="nama_penjual" type="text" autocomplete="name" required aria-describedby="nama_penjual-e"><p class="err" id="nama_penjual-e"></p></div><div class="f"><label for="nama_usaha">Nama usaha</label><input id="nama_usaha" name="nama_usaha" type="text"  required aria-describedby="nama_usaha-e"><p class="err" id="nama_usaha-e"></p></div><div class="f"><label for="wa_penjual">Nomor WhatsApp</label><input id="wa_penjual" name="wa_penjual" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="wa_penjual-e"><p class="err" id="wa_penjual-e"></p></div><div class="f"><label for="sertifikat">Sertifikat halal (PDF, JPG, PNG)</label><input id="sertifikat" name="sertifikat" type="file" accept=".pdf,.jpg,.jpeg,.png" required aria-describedby="sertifikat-e"><p class="err" id="sertifikat-e"></p></div><div class="f setuju"><label><input type="checkbox" id="setuju_penjual" name="setuju_penjual" required aria-describedby="setuju_penjual-e"> Saya setuju dihubungi HalalMart sesuai <a href="#kebijakan">Kebijakan Privasi</a>.</label><p class="err" id="setuju_penjual-e"></p></div>
+<button class="tbl" type="submit">Daftar Jadi Penjual</button><p class="catatan">Purwarupa: penyimpanan data belum tersambung.</p><p class="hasil" role="status"></p>
+</form></div></section>
+
+<section id="gabung">
+<div class="wadah dua hanya-belum">
+<div><h2>Jadi yang pertama tahu</h2><p class="pengantar">Segera Hadir. Tinggalkan nama dan nomor WhatsApp, dan kami kabari saat HalalMart dibuka.</p></div>
+<form novalidate data-form="Daftar tunggu"><div class="f"><label for="nama_tunggu">Nama</label><input id="nama_tunggu" name="nama_tunggu" type="text" autocomplete="name" required aria-describedby="nama_tunggu-e"><p class="err" id="nama_tunggu-e"></p></div><div class="f"><label for="wa_tunggu">Nomor WhatsApp</label><input id="wa_tunggu" name="wa_tunggu" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="wa_tunggu-e"><p class="err" id="wa_tunggu-e"></p></div><div class="f setuju"><label><input type="checkbox" id="setuju_tunggu" name="setuju_tunggu" required aria-describedby="setuju_tunggu-e"> Saya setuju dihubungi HalalMart sesuai <a href="#kebijakan">Kebijakan Privasi</a>.</label><p class="err" id="setuju_tunggu-e"></p></div><button class="tbl" type="submit">Gabung Daftar Tunggu</button><p class="catatan">Purwarupa: penyimpanan data belum tersambung.</p><p class="hasil" role="status"></p></form>
+</div>
+<div class="wadah hanya-sudah"><h2>Unduh aplikasi HalalMart</h2><p class="pengantar">Belanja produk halal langsung dari ponsel Anda.</p>
+<div class="baris"><span class="tbl garis">[TAUTAN ANDROID]</span><span class="tbl garis">[TAUTAN IOS]</span></div></div>
+</section>
+
+<section id="faq"><div class="wadah"><h2>Pertanyaan yang sering diajukan</h2><div class="faq-grup"><h3>Kehalalan</h3><details><summary>Apakah semua produk di HalalMart bersertifikat halal?</summary><p>Ya. HalalMart hanya menayangkan produk yang sertifikat halalnya sudah kami cocokkan, termasuk barang yang menurut peraturan belum wajib bersertifikat.</p></details><details><summary>Apa arti label Sertifikat Diperiksa?</summary><p>Nomor sertifikat, nama pelaku usaha, dan nama produk sudah dicocokkan dengan data resmi BPJPH. Sertifikat halalnya diterbitkan BPJPH, bukan oleh HalalMart.</p></details><details><summary>Bagaimana jika saya ragu pada suatu produk?</summary><p>Tekan Laporkan Produk pada kartunya, lalu tulis alasan Anda.</p></details></div><div class="faq-grup"><h3>Pengiriman</h3><details><summary>Ke mana saja pesanan bisa dikirim?</summary><p>HalalMart ditujukan untuk seluruh Indonesia. Kurir, ongkos kirim, dan lama pengiriman: <mark>[KETENTUAN PENGIRIMAN]</mark></p></details></div><div class="faq-grup"><h3>Pembayaran</h3><details><summary>Metode pembayaran apa yang tersedia?</summary><p><mark>[METODE PEMBAYARAN]</mark> Pengembalian dana: <mark>[KEBIJAKAN PENGEMBALIAN]</mark></p></details></div><div class="faq-grup"><h3>Cara berjualan</h3><details><summary>Bagaimana cara mulai berjualan?</summary><p>Isi formulir pendaftaran penjual, lalu unggah sertifikat halal untuk setiap produk. Biaya layanan: <mark>[BIAYA LAYANAN]</mark></p></details></div></div></section>
+</main>
+
+<footer><div class="wadah">
+<div><h3>HalalMart</h3><p class="hanya-belum">Marketplace produk halal Indonesia. Segera Hadir.</p><p class="hanya-sudah">Marketplace produk halal Indonesia.</p></div>
+<div><h3>Kontak</h3><ul><li>[NOMOR WHATSAPP]</li><li>[ALAMAT EMAIL]</li><li>[ALAMAT KANTOR]</li></ul></div>
+<div><h3>Media sosial</h3><ul><li>[AKUN INSTAGRAM]</li><li>[AKUN FACEBOOK]</li><li>[AKUN TIKTOK]</li></ul></div>
+<div id="kebijakan"><h3>Kebijakan</h3><ul><li>[KEBIJAKAN PRIVASI]</li><li>[SYARAT DAN KETENTUAN]</li><li>[KEBIJAKAN HALALMART]</li></ul></div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-judul">
+<form novalidate data-form="Laporan produk">
+<h3 id="dlg-judul">Laporkan Produk</h3><p id="dlg-produk" class="ket"></p>
+<div class="f"><label for="alasan">Alasan</label><select id="alasan" name="alasan" required aria-describedby="alasan-e"><option value="">Pilih alasan</option><option>Sertifikat tidak cocok</option><option>Kehalalan bahan diragukan</option><option>Informasi produk menyesatkan</option><option>Lainnya</option></select><p class="err" id="alasan-e"></p></div>
+<div class="f"><label for="detail">Ceritakan yang Anda temukan</label><textarea id="detail" name="detail" rows="3" required minlength="10" aria-describedby="detail-e"></textarea><p class="err" id="detail-e"></p></div>
+<div class="baris"><button class="tbl" type="submit" style="width:auto">Kirim laporan</button><button class="tbl garis" type="button" id="tutup" style="width:auto">Tutup</button></div><p class="catatan">Purwarupa: penyimpanan data belum tersambung.</p><p class="hasil" role="status"></p>
+</form></dialog>
+
+<script>
+// GANTI DI SINI: "belum" = belum beroperasi, "sudah" = sudah beroperasi
+const STATUS = "belum";
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (STATUS === "sudah") { $$(".hanya-belum").forEach(e => e.remove()); $$(".hanya-sudah").forEach(e => e.classList.remove("hanya-sudah")); }
+else $$(".hanya-sudah").forEach(e => e.remove());
+
+const burger = $(".burger"), menu = $("#menu");
+const setMenu = o => { menu.classList.toggle("buka", o); burger.setAttribute("aria-expanded", o); };
+burger.onclick = () => setMenu(!menu.classList.contains("buka"));
+menu.onclick = e => { if (e.target.closest("a")) setMenu(false); };
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+// Gambar pengganti foto
+$$("img[data-ikon]").forEach(img => {
+  const path = $(`.kat[data-kat="${img.dataset.ikon}"] svg`).innerHTML;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#e9dfc1"/><g transform="translate(140 70) scale(5)" fill="none" stroke="#1d6547" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${path}</g><text x="200" y="250" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#3f4d44">[FOTO CONTOH]</text></svg>`;
+  img.src = "data:image/svg+xml," + encodeURIComponent(svg);
+});
+
+// Saring produk
+let kat = "", kata = "";
+function saring() {
+  let n = 0;
+  $$(".kartu").forEach(k => { k.hidden = !((!kat || k.dataset.kat === kat) && k.dataset.cari.includes(kata)); if (!k.hidden) n++; });
+  $("#kosong").textContent = n ? "" : "Belum ada contoh yang cocok. Coba kata atau kategori lain.";
+}
+$$(".kat").forEach(b => b.onclick = () => {
+  kat = kat === b.dataset.kat ? "" : b.dataset.kat;
+  $$(".kat").forEach(x => x.setAttribute("aria-pressed", x.dataset.kat === kat));
+  saring(); if (kat) $("#produk").scrollIntoView();
+});
+const cari = $(".cari");
+if (cari) cari.onsubmit = e => { e.preventDefault(); kata = $("#q").value.trim().toLowerCase(); saring(); $("#produk").scrollIntoView(); };
+
+// Laporan
+const dlg = $("#dlg");
+$$(".lapor").forEach(b => b.onclick = () => {
+  const f = $("form", dlg); f.reset(); $(".hasil", f).textContent = "";
+  $$(".err", f).forEach(x => x.textContent = ""); $$("[aria-invalid]", f).forEach(x => x.removeAttribute("aria-invalid"));
+  $("#dlg-produk").textContent = "[CONTOH PRODUK] " + b.dataset.produk; dlg.showModal();
+});
+$("#tutup").onclick = () => dlg.close();
+
+// Validasi (data TIDAK dikirim atau disimpan: sambungkan ke server di sini)
+function pesan(el) {
+  const v = el.value.trim();
+  if (el.type === "checkbox") return el.checked ? "" : "Centang persetujuan untuk melanjutkan.";
+  if (el.type === "file") {
+    const f = el.files[0]; if (!f) return "";
+    if (!/\.(pdf|jpe?g|png)$/i.test(f.name)) return "Gunakan berkas PDF, JPG, atau PNG.";
+    return f.size > 5 * 1024 * 1024 ? "Ukuran berkas paling besar 5 MB." : "";
+  }
+  if (el.required && !v) return "Bagian ini perlu diisi.";
+  if (el.type === "tel" && !/^(\+?62|0)8\d{7,11}$/.test(v.replace(/[\s.-]/g, ""))) return "Tulis nomor WhatsApp yang benar, misalnya 08 diikuti 8 sampai 11 angka.";
+  if (el.id.startsWith("nama") && v.length < 3) return "Tulis paling sedikit 3 huruf.";
+  if (el.minLength > 0 && v.length < el.minLength) return `Tulis paling sedikit ${el.minLength} huruf.`;
+  return "";
+}
+function periksa(el) {
+  const m = pesan(el); $("#" + el.id + "-e").textContent = m;
+  el.setAttribute("aria-invalid", !!m); return !m;
+}
+$$("form[data-form]").forEach(f => {
+  const isian = $$("input,select,textarea", f);
+  isian.forEach(el => el.addEventListener("change", () => periksa(el)));
+  f.onsubmit = e => {
+    e.preventDefault();
+    const salah = isian.filter(el => !periksa(el));
+    $(".hasil", f).textContent = salah.length ? "" : f.dataset.form + ": isian sudah benar, tetapi belum dikirim karena penyimpanan data belum tersambung.";
+    if (salah.length) salah[0].focus();
+  };
+});
+</script>
+</body>
+</html>
